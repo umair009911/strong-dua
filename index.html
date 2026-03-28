@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Superwoman</title>
+    <style>
+        /* Soft, calming color palette */
+        :root {
+            --bg-color: #fdfbf7;
+            --card-bg: #ffffff;
+            --text-main: #4a4a4a;
+            --text-light: #7a7a7a;
+            --accent-color: #e0a9af;
+            --accent-hover: #d4939b;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fdfbf7 0%, #f3e8e9 100%);
+            color: var(--text-main);
+            text-align: center;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            max-width: 400px;
+            width: 90%;
+            transition: transform 0.3s ease;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+        }
+
+        p.subtitle {
+            font-size: 15px;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .message-box {
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-color: #fcf6f7;
+            border-left: 4px solid var(--accent-color);
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 18px;
+            font-weight: 500;
+            font-style: italic;
+            transition: opacity 0.5s ease;
+        }
+
+        button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(224, 169, 175, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(224, 169, 175, 0.6);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        .heart {
+            color: var(--accent-color);
+            font-size: 20px;
+            margin-top: 20px;
+            animation: beat 1.5s infinite;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>To the Strongest Woman I Know</h1>
+        <p class="subtitle">I see how hard you are working taking care of everyone right now. I just wanted to remind you of a few things...</p>
+        
+        <div class="message-box" id="messageDisplay">
+            "You are holding everything together so beautifully, even when it feels heavy."
+        </div>
+
+        <button onclick="generateMessage()">Remind Me Again</button>
+
+        <div class="heart">❤</div>
+    </div>
+
+    <script>
+        // Array of sweet, encouraging messages
+        const messages = [
+            "You are holding everything together so beautifully, even when it feels heavy.",
+            "It is completely okay to feel tired. You are doing an amazing job.",
+            "I am so incredibly proud of the woman you are.",
+            "You have a heart of gold, and it shows in how you care for the kids and your family.",
+            "Take a deep breath. You've got this, and I've got you.",
+            "Even superheroes need to rest. Don't forget to take a tiny moment for yourself today.",
+            "Your strength amazes me every single day.",
+            "No matter how chaotic today is, remember that you are deeply loved and appreciated.",
+            "You are doing enough. In fact, you are doing more than enough.",
+            "Whenever you feel overwhelmed, remember I am always in your corner."
+        ];
+
+        const messageDisplay = document.getElementById('messageDisplay');
+        let lastIndex = 0;
+
+        function generateMessage() {
+            // Fade out
+            messageDisplay.style.opacity = 0;
+            
+            setTimeout(() => {
+                // Get a random message that isn't the exact same as the last one
+                let randomIndex = Math.floor(Math.random() * messages.length);
+                while (randomIndex === lastIndex) {
+                    randomIndex = Math.floor(Math.random() * messages.length);
+                }
+                lastIndex = randomIndex;
+                
+                // Update text and fade back in
+                messageDisplay.innerText = `"${messages[randomIndex]}"`;
+                messageDisplay.style.opacity = 1;
+            }, 300); // Wait for the fade out to finish before changing text
+        }
+    </script>
+</body>
+</html>
